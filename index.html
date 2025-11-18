@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Card Delivery Transmittal Report</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container" id="reportSection">
+    <header>
+      <h1>SERVARE HEALTHCARE INSURANCE BROKER</h1>
+      <h2>Card Delivery Transmittal Report</h2>
+      <p><strong>Prepared Date:</strong> <span id="preparedDate"></span></p>
+    </header>
+
+    <!-- Add New Delivery Entry (excluded in print) -->
+    <section class="form-section no-print">
+      <h3>Add New Delivery Entry</h3>
+      <div class="form-grid">
+        <input type="date" id="batchDate" placeholder="Batch Date Delivery (Starocean)" />
+        <input type="text" id="memberName" placeholder="Name of Member" />
+        <input type="text" id="recipient" placeholder="Recipient" />
+        <input type="text" id="trackingNo" placeholder="Tracking No" />
+
+        <div class="location-container">
+          <input type="text" id="locationSearch" placeholder="Search Location..." autocomplete="off" />
+          <ul id="locationList" class="dropdown-list"></ul>
+        </div>
+
+        <input type="number" id="amount" placeholder="Amount" min="0" step="0.01" />
+
+        <select id="status">
+          <option value="Delivered">Delivered</option>
+          <option value="In Transit">In Transit</option>
+          <option value="Pending">Pending</option>
+        </select>
+
+        <input type="date" id="dateDelivered" />
+        
+        <select id="deliveryMethod">
+          <option value="Online LBC Encoding">Online LBC Encoding</option>
+          <option value="Manual Drop Off">Manual Drop Off</option>
+        </select>
+
+        <button id="addEntryBtn" class="btn-primary">Add Entry</button>
+        <button id="printBtn" class="btn-secondary">Print Report</button>
+      </div>
+    </section>
+
+    <table id="reportTable">
+      <thead>
+        <tr>
+          <th>No.</th>
+          <th>Batch Date</th>
+          <th>Name of Member</th>
+          <th>Recipient</th>
+          <th>Tracking No</th>
+          <th>Location</th>
+          <th>Amount</th>
+          <th>Status</th>
+          <th>Date Delivered</th>
+          <th>Delivery Method</th>
+          <th class="no-print">Action</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <div class="totals">
+      <p><strong>Total Deliveries:</strong> <span id="totalDeliveries">0</span></p>
+      <p><strong>Total Amount:</strong> ₱<span id="totalAmount">0.00</span></p>
+    </div>
+
+    <footer>
+      <div class="footer-inputs no-print">
+        <label><strong>Prepared by:</strong></label>
+        <input type="text" id="preparedBy" placeholder="Enter your name" />
+        <label><strong>Checked by:</strong></label>
+        <input type="text" id="checkedBy" placeholder="Enter supervisor's name" />
+      </div>
+
+      <div id="footerPrint" class="footer-print"></div>
+    </footer>
+  </div>
+
+  <script src="try.js"></script>
+</body>
+</html>
